@@ -51,22 +51,215 @@
             transform: scaleX(1);
             transform-origin: bottom left;
         }
+        /* Helper class to make the entire card clickable (for project links) */
+        .card-link {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+        }
     </style>
 </head>
 <body class="antialiased text-gray-800 bg-slate-50">
 
+    <!-- ======================================================= -->
+    <!-- START: EASY-TO-EDIT CONTENT SECTION -->
+    <!-- **CHANGE ONLY THE TEXT BETWEEN THE QUOTES (VALUES)** -->
+    <!-- ======================================================= -->
+    <script>
+        // NOTE: Use double asterisks (**) for bold text, which will render correctly.
+        const portfolioData = {
+            hero: {
+                name: "Faith Princess S. Loreto",
+                title1: "Executive Assistant",
+                title2: "Skilled Graphic Designer",
+                tagline: "I deliver meticulous executive support and high-impact visual communication, ensuring professional operations and powerful brand presence."
+            },
+            about: {
+                eaTitle: "Executive Assistance:",
+                eaText: "I excel in **strategic scheduling, complex logistical coordination, professional communication, and developing efficient organizational systems** for high-level management.",
+                gdTitle: "Graphic Design:",
+                gdText: "I specialize in **brand identity creation, digital and print layout design, impactful data visualization, and mastering the Adobe Creative Suite** to produce polished assets.",
+                focus: "My dual skill set ensures that projects are not only executed efficiently but also presented flawlessly."
+            },
+            projects: [
+                {
+                    id: 'project1',
+                    title: "Brand Identity & Marketing Collateral Design",
+                    role: "**Role:** Lead Graphic Designer, Brand Creator",
+                    apps: "**Applications Used:** Adobe Illustrator, Adobe Photoshop, Figma, Canva",
+                    description: "Developed a full brand identity package, including logo, color palette, and typography, for a startup. Created marketing materials (brochures, social media graphics) that increased engagement by **30%** in the first quarter post-launch, ensuring a cohesive professional aesthetic.",
+                    linkUrl: "https://www.google.com/search?q=faith+princess+design+case+study",
+                    linkText: "View Design Portfolio (Mockup) →",
+                    imageUrl: "https://placehold.co/1000x400/7c3aed/ffffff?text=Mockup+Brand+Identity"
+                },
+                {
+                    id: 'project2',
+                    title: "Executive Office Workflow Efficiency & Reporting",
+                    role: "**Role:** Executive Assistant, Operations Lead",
+                    apps: "**Applications Used:** Microsoft Excel/Sheets, Outlook/Google Calendar, Asana/Trello, Expensify",
+                    description: "Managed and streamlined complex executive scheduling, travel logistics, and quarterly financial reporting. Utilized advanced features in Excel for budgeting and created automated email templates in Outlook, cutting down administrative response time by **45%.**",
+                    linkUrl: "https://www.google.com/search?q=faith+princess+ea+workflow",
+                    linkText: "Review Process Documentation →",
+                    // No image for this card
+                },
+                {
+                    id: 'project3',
+                    title: "High-Level Stakeholder Presentation Design",
+                    role: "**Role:** Presentation Designer & Content Formatter",
+                    apps: "**Applications Used:** Adobe InDesign, PowerPoint/Keynote, Microsoft Word",
+                    description: "Designed and formatted crucial reports and presentations for board meetings, ensuring strict adherence to visual guidelines and accessibility standards. Transformed dense textual data into engaging infographics, improving document clarity and internal stakeholder review time.",
+                    linkUrl: "https://www.google.com/search?q=https://faith-princess-loreto.dev/presentations",
+                    linkText: "View Document Samples →",
+                    // No image for this card
+                }
+            ],
+            toolkit: {
+                prompt: '"The team needs a finalized marketing flyer by tomorrow, but the executive\'s calendar needs a complex set of conflicting meetings resolved first. Prioritize, then design."',
+                output: "Calendar optimized (utilizing Google Calendar rules) and the print-ready flyer designed (using Adobe InDesign) within the deadline."
+            },
+            albums: {
+                design: [
+                    "**Adobe Photoshop:** Expert photo retouching and manipulation.",
+                    "**Adobe Illustrator:** Vector illustration and logo design mastery.",
+                    "**Figma/Canva:** Rapid prototyping and social media template creation."
+                ],
+                eaTools: [
+                    "**G Suite/Microsoft 365:** Full proficiency in advanced functions.",
+                    "**Project Management:** Managed team tasks using Asana/Trello.",
+                    "**Finance/Admin:** Expense reporting via Expensify and invoice tracking."
+                ],
+                operational: [
+                    "Successfully planned and executed 3 executive offsites.",
+                    "Reduced executive administrative workload by automating expense flow.",
+                    "Created 5 reusable presentation templates for department heads."
+                ]
+            },
+            contact: [
+                { url: "https://www.google.com/search?q=https://www.linkedin.com/in/faithprincessloreto", text: "LinkedIn (EA)" },
+                { url: "https://www.google.com/search?q=https://dribbble.com/faithprincessloreto", text: "Dribbble (Design)" },
+                { url: "https://www.google.com/search?q=https://faithprincessloreto.dev/work", text: "Portfolio Site" },
+                { url: "mailto:faith.princess.loreto@email.com", text: "faith.princess.loreto@email.com" }
+            ],
+            footerText: "Precision in administration, excellence in design."
+        };
+
+        // Utility function to convert **markdown** to basic HTML (strong tags)
+        function formatMarkdown(text) {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = portfolioData;
+
+            // --- HERO SECTION ---
+            document.getElementById('hero-name').innerHTML = data.hero.name;
+            document.getElementById('hero-title-1').innerHTML = `A highly organized **${data.hero.title1}** & <span class="font-medium text-indigo-600">${data.hero.title2}</span>`;
+            document.getElementById('hero-tagline').innerHTML = data.hero.tagline;
+
+            // --- ABOUT SECTION ---
+            document.getElementById('about-ea-title').innerHTML = `<span class="font-bold text-indigo-800">${data.about.eaTitle}</span>`;
+            document.getElementById('about-ea-text').innerHTML = formatMarkdown(data.about.eaText);
+            document.getElementById('about-gd-title').innerHTML = `<span class="font-bold text-indigo-800">${data.about.gdTitle}</span>`;
+            document.getElementById('about-gd-text').innerHTML = formatMarkdown(data.about.gdText);
+            document.getElementById('about-focus').innerHTML = formatMarkdown(data.about.focus); // Fixed the innerHTML assignment
+
+            // --- PROJECT CARDS ---
+            const projectsContainer = document.getElementById('projects-container');
+            if (projectsContainer) {
+                projectsContainer.innerHTML = data.projects.map(project => {
+                    const hasImage = project.imageUrl;
+                    
+                    // Conditionally render the image section
+                    const imageHtml = hasImage ? `
+                        <div class="h-48 overflow-hidden">
+                            <img 
+                                src="${project.imageUrl}" 
+                                alt="Visual mockup of ${project.title} project." 
+                                class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.02] rounded-t-2xl"
+                                onerror="this.onerror=null;this.src='https://placehold.co/1000x400/9ca3af/ffffff?text=Image+Load+Error';"
+                            >
+                        </div>
+                    ` : '';
+                    
+                    // Determine if the card needs overflow-hidden and p-0 (for image) or standard p-8 (for no image)
+                    const cardClasses = hasImage 
+                        ? 'bg-white p-0 rounded-2xl border border-gray-100 hover:border-purple-400 card-shadow relative group overflow-hidden'
+                        : 'bg-white p-8 rounded-2xl border border-gray-100 hover:border-purple-400 card-shadow';
+
+                    // Use the existing p-8 div for padding if there's an image, otherwise use standard padding
+                    const contentPaddingClass = hasImage ? 'p-8' : 'p-0';
+
+
+                    return `
+                        <article class="${cardClasses}">
+                            <!-- The entire card is now a clickable link. -->
+                            <a href="${project.linkUrl}" target="_blank" class="card-link" aria-label="View case study for ${project.title}"></a>
+                            
+                            ${imageHtml}
+                            
+                            <div class="${contentPaddingClass}">
+                                <h4 class="text-3xl font-bold text-indigo-800 mb-3">${project.title}</h4>
+                                <div class="space-y-3">
+                                    <p class="text-base font-medium text-gray-500">${formatMarkdown(project.role)}</p>
+                                    <p class="text-base font-medium text-gray-500">${formatMarkdown(project.apps)}</p>
+                                    <p class="text-gray-700 mt-4">${formatMarkdown(project.description)}</p>
+                                    
+                                    <!-- The explicit link remains for accessibility and visual cue -->
+                                    <span class="inline-block mt-4 text-purple-600 font-semibold aesthetic-link relative z-20">
+                                        ${project.linkText}
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+            
+            // --- TOOLKIT PROMPT ---
+            document.getElementById('toolkit-prompt').innerHTML = data.toolkit.prompt;
+            document.getElementById('toolkit-output').innerHTML = `
+                <span class="font-bold text-indigo-600">Output:</span> ${data.toolkit.output}
+            `;
+
+            // --- ACCOMPLISHMENT ALBUMS ---
+            const renderAlbum = (id, items) => {
+                const listHtml = items.map(item => `<li class="text-base">${formatMarkdown(item)}</li>`).join('');
+                document.getElementById(id).innerHTML = `<ul class="list-disc list-inside text-gray-700 space-y-1">${listHtml}</ul>`;
+            };
+
+            renderAlbum('album-design', data.albums.design);
+            renderAlbum('album-ea-tools', data.albums.eaTools);
+            renderAlbum('album-operational', data.albums.operational);
+
+            // --- CONTACT SECTION ---
+            const contactContainer = document.getElementById('footer-contact');
+            if (contactContainer) {
+                contactContainer.innerHTML = data.contact.map(link => `
+                    <a href="${link.url}" target="_blank" class="text-gray-700 hover:text-purple-600 transition duration-150 aesthetic-link">${link.text}</a>
+                `).join('\n');
+            }
+            document.getElementById('footer-tagline').innerHTML = `&copy; 2025 ${data.hero.name}. ${data.footerText}`;
+        });
+    </script>
+    <!-- ======================================================= -->
+    <!-- END: EASY-TO-EDIT CONTENT SECTION -->
+    <!-- ======================================================= -->
+
     <div class="max-w-7xl mx-auto p-4 sm:p-8">
 
-        <!-- Header / Hero Section - Graphic Designer & Executive Assistant -->
+        <!-- Header / Hero Section - CONTENT FROM JS DATA -->
         <header class="text-center py-16 sm:py-28 bg-white rounded-3xl mb-16 card-shadow">
-            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-gray-900 mb-4">
-                Hello, I'm <span class="gradient-text">Faith Princess S. Loreto</span> ✨
+            <h1 class="5xl sm:text-7xl font-extrabold tracking-tight text-gray-900 mb-4">
+                Hello, I'm <span class="gradient-text" id="hero-name"></span> ✨
             </h1>
-            <h2 class="text-xl sm:text-3xl font-light text-gray-500">
-                A highly organized **Executive Assistant** & <span class="font-medium text-indigo-600">Skilled Graphic Designer</span>
+            <h2 class="text-xl sm:text-3xl font-light text-gray-500" id="hero-title-1">
+                <!-- Titles loaded here -->
             </h2>
-            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
-                I deliver meticulous executive support and high-impact visual communication, ensuring professional operations and powerful brand presence.
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto" id="hero-tagline">
+                <!-- Tagline loaded here -->
             </p>
             <div class="mt-8">
                 <a href="#projects" class="inline-block px-8 py-3 text-lg font-semibold text-white bg-purple-600 rounded-full hover:bg-purple-700 transition duration-300 shadow-lg hover:shadow-xl">
@@ -78,152 +271,99 @@
         <!-- Main Content Grid -->
         <main class="grid lg:grid-cols-3 gap-10">
             
-            <!-- About Me Section -->
+            <!-- About Me Section - CONTENT FROM JS DATA -->
             <section id="about" class="lg:col-span-1 bg-white p-8 rounded-2xl h-fit sticky top-8 card-shadow">
                 <h3 class="text-3xl font-extrabold mb-5 text-gray-900 border-b pb-3 border-purple-200">
                     <span class="text-purple-600">🌟</span> My Core Skills to Offer
                 </h3>
                 <div class="space-y-4 text-lg text-gray-700">
-                    <p class="font-bold text-indigo-800">Executive Assistance:</p>
-                    <p>I excel in **strategic scheduling, complex logistical coordination, professional communication, and developing efficient organizational systems** for high-level management.</p>
+                    <p id="about-ea-title" class="mb-1"></p>
+                    <p id="about-ea-text"></p>
 
-                    <p class="font-bold text-indigo-800">Graphic Design:</p>
-                    <p>I specialize in **brand identity creation, digital and print layout design, impactful data visualization, and mastering the Adobe Creative Suite** to produce polished assets.</p>
+                    <p id="about-gd-title" class="mb-1"></p>
+                    <p id="about-gd-text"></p>
+                    
+                    <!-- FIX: Added missing ID for the 'focus' text to resolve the TypeError -->
+                    <p id="about-focus"></p>
 
-                    <p>My dual skill set ensures that projects are not only executed efficiently but also presented flawlessly.</p>
                     <p class="italic text-sm pt-4 text-gray-500">My focus is on efficiency, discretion, and driving visual and operational excellence.</p>
                 </div>
             </section>
 
-            <!-- Featured Creative & Strategic Engagements -->
+            <!-- Featured Creative & Strategic Engagements - CONTENT POPULATED VIA JS LOOP -->
             <section id="projects" class="lg:col-span-2 space-y-10">
                 <h3 class="text-4xl font-extrabold mb-6 text-gray-900">
                     <span class="text-indigo-600">🎨/💼</span> Featured Engagements: Skills in Action
                 </h3>
-
-                <!-- Project Card 1: Branding & Visuals (Graphic Designer Focus) -->
-                <article class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-purple-400 card-shadow">
-                    <h4 class="text-3xl font-bold text-indigo-800 mb-3">1. Brand Identity & Marketing Collateral Design</h4>
-                    <div class="space-y-3">
-                        <p class="text-base font-medium text-gray-500">
-                            <span class="font-bold text-gray-700">Role:</span> Lead Graphic Designer, Brand Creator
-                        </p>
-                        <p class="text-base font-medium text-gray-500">
-                            <span class="font-bold text-gray-700">Applications Used:</span> Adobe Illustrator, Adobe Photoshop, Figma, Canva
-                        </p>
-                        <p class="text-gray-700 mt-4">Developed a full brand identity package, including logo, color palette, and typography, for a startup. Created marketing materials (brochures, social media graphics) that increased engagement by **30%** in the first quarter post-launch, ensuring a cohesive professional aesthetic.</p>
-                        <a href="#" class="inline-block mt-4 text-purple-600 font-semibold aesthetic-link">
-                            View Design Portfolio (Mockup) &rarr;
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project Card 2: Executive Office Management (EA Focus) -->
-                <article class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-purple-400 card-shadow">
-                    <h4 class="text-3xl font-bold text-indigo-800 mb-3">2. Executive Office Workflow Efficiency & Reporting</h4>
-                    <div class="space-y-3">
-                        <p class="text-base font-medium text-gray-500">
-                            <span class="font-bold text-gray-700">Role:</span> Executive Assistant, Operations Lead
-                        </p>
-                        <p class="text-base font-medium text-gray-500">
-                            <span class="font-bold text-gray-700">Applications Used:</span> Microsoft Excel/Sheets, Outlook/Google Calendar, Asana/Trello, Expensify
-                        </p>
-                        <p class="text-gray-700 mt-4">Managed and streamlined complex executive scheduling, travel logistics, and quarterly financial reporting. Utilized advanced features in Excel for budgeting and created automated email templates in Outlook, cutting down administrative response time by **45%.**</p>
-                        <a href="#" class="inline-block mt-4 text-purple-600 font-semibold aesthetic-link">
-                            Review Process Documentation &rarr;
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project Card 3: Presentation & Document Design (Combined Focus) -->
-                <article class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-purple-400 card-shadow">
-                    <h4 class="text-3xl font-bold text-indigo-800 mb-3">3. High-Level Stakeholder Presentation Design</h4>
-                    <div class="space-y-3">
-                        <p class="text-base font-medium text-gray-500">
-                            <span class="font-bold text-gray-700">Role:</span> Presentation Designer & Content Formatter
-                        </p>
-                        <p class="text-base font-medium text-gray-500">
-                            <span class="font-bold text-gray-700">Applications Used:</span> Adobe InDesign, PowerPoint/Keynote, Microsoft Word
-                        </p>
-                        <p class="text-gray-700 mt-4">Designed and formatted crucial reports and presentations for board meetings, ensuring strict adherence to visual guidelines and accessibility standards. Transformed dense textual data into engaging infographics, improving document clarity and internal stakeholder review time.</p>
-                        <a href="https://www.google.com/search?q=https://faith-princess-loreto.dev/presentations" class="inline-block mt-4 text-purple-600 font-semibold aesthetic-link">
-                            View Document Samples &rarr;
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Executive Toolkit Prompt (Useful Tool Prompt) -->
-                <section id="toolkit" class="bg-indigo-50 p-8 rounded-2xl border border-indigo-200 card-shadow">
-                    <h3 class="text-3xl font-extrabold mb-5 text-indigo-800">
-                        <span class="text-indigo-600">🛠️</span> Executive & Design Toolkit Prompt
-                    </h3>
-                    <p class="text-lg text-gray-700 mb-4">
-                        My expertise lies in delivering both high-quality visual outputs and efficient logistical support. This is a common, dual-purpose request:
-                    </p>
-                    <div class="bg-white p-6 rounded-xl border-l-4 border-purple-500 shadow-md">
-                        <p class="font-mono text-sm text-gray-600 mb-2">
-                            PROMPT:
-                        </p>
-                        <blockquote class="text-xl font-semibold text-gray-900 italic">
-                            "The team needs a finalized marketing flyer by tomorrow, but the executive's calendar needs a complex set of conflicting meetings resolved first. Prioritize, then design."
-                        </blockquote>
-                        <p class="mt-4 text-sm text-gray-600">
-                            <span class="font-bold text-indigo-600">Output:</span> Calendar optimized (utilizing Google Calendar rules) and the print-ready flyer designed (using Adobe InDesign) within the deadline.
-                        </p>
-                    </div>
-                </section>
-
-                <!-- Accomplishment Albums (Detailed Skills Breakdown) -->
-                <section id="albums" class="bg-white p-8 rounded-2xl border border-gray-100 card-shadow">
-                    <h3 class="text-3xl font-extrabold mb-5 text-gray-900 border-b pb-3 border-purple-200">
-                        <span class="text-purple-600">🏆</span> Key Accomplishment Albums
-                    </h3>
-                    <div class="grid sm:grid-cols-3 gap-6 text-lg">
-                        
-                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                            <h4 class="font-bold text-indigo-700 mb-2">Graphic Design Applications</h4>
-                            <ul class="list-disc list-inside text-gray-700 space-y-1 text-base">
-                                <li>**Adobe Photoshop:** Expert photo retouching and manipulation.</li>
-                                <li>**Adobe Illustrator:** Vector illustration and logo design mastery.</li>
-                                <li>**Figma/Canva:** Rapid prototyping and social media template creation.</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                            <h4 class="font-bold text-indigo-700 mb-2">Executive Assistant Tools</h4>
-                            <ul class="list-disc list-inside text-gray-700 space-y-1 text-base">
-                                <li>**G Suite/Microsoft 365:** Full proficiency in advanced functions.</li>
-                                <li>**Project Management:** Managed team tasks using Asana/Trello.</li>
-                                <li>**Finance/Admin:** Expense reporting via Expensify and invoice tracking.</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                            <h4 class="font-bold text-indigo-700 mb-2">Operational Achievements</h4>
-                            <ul class="list-disc list-inside text-gray-700 space-y-1 text-base">
-                                <li>Successfully planned and executed 3 executive offsites.</li>
-                                <li>Reduced executive administrative workload by automating expense flow.</li>
-                                <li>Created 5 reusable presentation templates for department heads.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
+                <div id="projects-container" class="space-y-10">
+                    <!-- Project Cards will be injected here by JavaScript -->
+                </div>
             </section>
+
+            <!-- Executive Toolkit Prompt - CONTENT FROM JS DATA -->
+            <section id="toolkit" class="lg:col-span-3 bg-indigo-50 p-8 rounded-2xl border border-indigo-200 card-shadow">
+                <h3 class="text-3xl font-extrabold mb-5 text-indigo-800">
+                    <span class="text-indigo-600">🛠️</span> Executive & Design Toolkit Prompt
+                </h3>
+                <p class="text-lg text-gray-700 mb-4">
+                    My expertise lies in delivering both high-quality visual outputs and efficient logistical support. This is a common, dual-purpose request:
+                </p>
+                <div class="bg-white p-6 rounded-xl border-l-4 border-purple-500 shadow-md">
+                    <p class="font-mono text-sm text-gray-600 mb-2">
+                        PROMPT:
+                    </p>
+                    <blockquote class="text-xl font-semibold text-gray-900 italic" id="toolkit-prompt">
+                        <!-- Prompt text loaded here -->
+                    </blockquote>
+                    <p class="mt-4 text-sm text-gray-600" id="toolkit-output">
+                        <!-- Output text loaded here -->
+                    </p>
+                </div>
+            </section>
+
+            <!-- Accomplishment Albums - CONTENT FROM JS DATA -->
+            <section id="albums" class="lg:col-span-3 bg-white p-8 rounded-2xl border border-gray-100 card-shadow">
+                <h3 class="3xl font-extrabold mb-5 text-gray-900 border-b pb-3 border-purple-200">
+                    <span class="text-purple-600">🏆</span> Key Accomplishment Albums
+                </h3>
+                <div class="grid sm:grid-cols-3 gap-6 text-lg">
+                    
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-indigo-700 mb-2">Graphic Design Applications</h4>
+                        <div id="album-design">
+                            <!-- List loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-indigo-700 mb-2">Executive Assistant Tools</h4>
+                        <div id="album-ea-tools">
+                             <!-- List loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-indigo-700 mb-2">Operational Achievements</h4>
+                        <div id="album-operational">
+                             <!-- List loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
 
-        <!-- Footer / Contact Section -->
+        <!-- Footer / Contact Section - CONTENT FROM JS DATA -->
         <footer class="mt-20 pt-10 pb-4 border-t-2 border-indigo-200 text-center">
             <h3 class="text-3xl font-extrabold mb-5 text-gray-900">
                 <span class="text-purple-600">🔗</span> Let's Connect
             </h3>
-            <div class="flex flex-wrap justify-center gap-6 sm:gap-12 text-lg font-medium">
-                <a href="https://www.google.com/search?q=https://www.linkedin.com/in/faithprincessloreto" target="_blank" class="text-gray-700 hover:text-purple-600 transition duration-150 aesthetic-link">LinkedIn (EA)</a>
-                <a href="https://www.google.com/search?q=https://dribbble.com/faithprincessloreto" target="_blank" class="text-gray-700 hover:text-purple-600 transition duration-150 aesthetic-link">Dribbble (Design)</a>
-                <a href="https://www.google.com/search?q=https://faithprincessloreto.dev/work" target="_blank" class="text-gray-700 hover:text-purple-600 transition duration-150 aesthetic-link">Portfolio Site</a>
-                <a href="mailto:faith.princess.loreto@email.com" class="text-gray-700 hover:text-purple-600 transition duration-150 aesthetic-link">faith.princess.loreto@email.com</a>
+            <div id="footer-contact" class="flex flex-wrap justify-center gap-6 sm:gap-12 text-lg font-medium">
+                <!-- Links loaded here -->
             </div>
-            <p class="text-sm text-gray-500 mt-8">&copy; 2025 Faith Princess S. Loreto. Precision in administration, excellence in design.</p>
+            <p class="text-sm text-gray-500 mt-8" id="footer-tagline">
+                <!-- Footer tagline loaded here -->
+            </p>
         </footer>
 
     </div>
